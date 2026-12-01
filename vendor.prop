@@ -191,7 +191,7 @@ ro.surface_flinger.wcg_composition_dataspace=143261696
 ro.surface_flinger.primary_display_orientation=ORIENTATION_0
 ro.surface_flinger.running_without_sync_framework=true
 ro.surface_flinger.supports_background_blur=1
-ro.surface_flinger.uclamp.min=130
+ro.surface_flinger.uclamp.min=256
 
 # HWUI
 debug.hwui.use_hint_manager=true
@@ -323,6 +323,10 @@ telephony.active_modems.max_count=2
 telephony.lteOnCdmaDevice=1
 vendor.rild.libpath=mtk-ril.so
 vendor.rild.libargs=-d /dev/ttyC0
+
+# ScrollOptimizer
+persist.sys.perf.scroll_opt=true
+persist.sys.perf.scroll_opt.heavy_app=1
 
 # Shutdown
 init.userspace_reboot.is_supported=true
