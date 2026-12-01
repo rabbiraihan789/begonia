@@ -827,8 +827,8 @@ on property:sys.boot_completed=1
     write /dev/stune/rt/schedtune.prefer_idle 0
     write /dev/stune/top-app/schedtune.boost 0
     write /dev/cpuset/surfaceflinger/cpus 0-7
-    write /sys/devices/system/cpu/cpufreq/schedutil/up_rate_limit_us 1000
-    write /sys/devices/system/cpu/cpufreq/schedutil/down_rate_limit_us 5000
+    write /sys/devices/system/cpu/cpufreq/schedutil/up_rate_limit_us 2000
+    write /sys/devices/system/cpu/cpufreq/schedutil/down_rate_limit_us 15000
     write /proc/perfmgr/tchbst/kernel/tb_enable 0
     write /proc/sys/kernel/sched_migration_cost_ns 200000
 
@@ -839,7 +839,9 @@ on property:sys.boot_completed=1
     write /sys/module/zswap/parameters/enabled Y
     write /proc/sys/vm/swappiness 100
     write /proc/sys/vm/direct_swappiness 60
-    write /proc/sys/vm/watermark_scale_factor 30
+    write /proc/sys/vm/watermark_scale_factor 200
+    write /sys/module/simple_lmk/parameters/slmk_minfree 64
+    write /sys/module/simple_lmk/parameters/slmk_timeout 120
 
     # restore perf. parameters
     write /proc/perfmgr/boost_ctrl/eas_ctrl/boot_boost "0 0"
