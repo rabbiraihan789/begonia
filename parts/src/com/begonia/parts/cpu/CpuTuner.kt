@@ -79,23 +79,42 @@ object CpuTuner {
         val base = "$SYS_CPUFREQ/$policy"
         if (!KernelNode.write("$base/scaling_governor", governor)) return
         if (governor == "schedutil") {
-            KernelNode.write("$base/schedutil/up_rate_limit_us", SCHEDUTIL_UP_US)
-            KernelNode.write("$base/schedutil/down_rate_limit_us", SCHEDUTIL_DOWN_US)
+            if (!KernelNode.write("$base/schedutil/up_rate_limit_us", SCHEDUTIL_UP_US)) {
+                KernelNode.write("$SYS_CPUFREQ/schedutil/up_rate_limit_us", SCHEDUTIL_UP_US)
+            }
+            if (!KernelNode.write("$base/schedutil/down_rate_limit_us", SCHEDUTIL_DOWN_US)) {
+                KernelNode.write("$SYS_CPUFREQ/schedutil/down_rate_limit_us", SCHEDUTIL_DOWN_US)
+            }
+        }
+    }
+
+    fun applyFrequency(policy: String, isFloor: Boolean, freqKHz: Long) {
+        val sysfsNode = if (isFloor) "scaling_min_freq" else "scaling_max_freq"
+        KernelNode.write("$SYS_CPUFREQ/$policy/$sysfsNode", freqKHz)
+        val mtkNode = when {
+            policy == "policy0" && isFloor -> "$SYS_CPUFREQ/mtk/lcluster_min_freq"
+            policy == "policy0" && !isFloor -> "$SYS_CPUFREQ/mtk/lcluster_max_freq"
+            policy == "policy6" && isFloor -> "$SYS_CPUFREQ/mtk/bcluster_min_freq"
+            policy == "policy6" && !isFloor -> "$SYS_CPUFREQ/mtk/bcluster_max_freq"
+            else -> null
+        }
+        if (mtkNode != null) {
+            KernelNode.write(mtkNode, freqKHz)
         }
     }
 
     fun restore(context: Context) {
         val prefs = prefs(context)
         val governor = prefs.getString(KEY_GOVERNOR, "") ?: ""
-        if (governor.isEmpty()) return
-
         val policies = policies()
-        for (policy in policies) applyGovernor(policy, governor)
+        if (governor.isNotEmpty()) {
+            for (policy in policies) applyGovernor(policy, governor)
+        }
         for (policy in policies) {
             val floor = prefsLong(prefs, floorKey(policy), -1L)
             val ceiling = prefsLong(prefs, ceilingKey(policy), -1L)
-            if (floor > 0) KernelNode.write("$SYS_CPUFREQ/$policy/scaling_min_freq", floor)
-            if (ceiling > 0) KernelNode.write("$SYS_CPUFREQ/$policy/scaling_max_freq", ceiling)
+            if (floor > 0) applyFrequency(policy, isFloor = true, floor)
+            if (ceiling > 0) applyFrequency(policy, isFloor = false, ceiling)
         }
         if (governor == "userspace") {
             for (policy in policies) {

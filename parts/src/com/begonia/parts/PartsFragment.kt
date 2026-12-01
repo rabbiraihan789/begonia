@@ -8,6 +8,7 @@ import com.android.settingslib.collapsingtoolbar.BasePreferencesFragment
 import com.android.settingslib.widget.SliderPreference
 import com.begonia.parts.util.Haptics
 import com.begonia.parts.util.MiSound
+import com.begonia.parts.util.TouchWakeup
 
 class PartsFragment : BasePreferencesFragment() {
 
@@ -33,6 +34,7 @@ class PartsFragment : BasePreferencesFragment() {
                 Settings.Secure.DOUBLE_TAP_TO_WAKE,
                 if (enabled) 1 else 0
             )
+            TouchWakeup.setEnabled(enabled)
             true
         }
     }

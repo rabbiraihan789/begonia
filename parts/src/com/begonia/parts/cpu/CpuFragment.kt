@@ -105,7 +105,7 @@ class CpuFragment : BasePreferencesFragment() {
             value = snapped.toString()
             setOnPreferenceChangeListener { _, newValue ->
                 val chosen = (newValue as String).toLong()
-                KernelNode.write("$sysfsBase/$policy/$sysfsNode", chosen)
+                CpuTuner.applyFrequency(policy, isFloor, chosen)
                 if (!isFloor) {
                     val governor = CpuTuner.prefs(requireContext())
                         .getString(CpuTuner.KEY_GOVERNOR, "")

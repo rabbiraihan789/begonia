@@ -7,6 +7,7 @@ import com.begonia.parts.cpu.CpuTuner
 import com.begonia.parts.thermal.ThermalProfiles
 import com.begonia.parts.util.Haptics
 import com.begonia.parts.util.MiSound
+import com.begonia.parts.util.TouchWakeup
 
 class StartupReceiver : BroadcastReceiver() {
 
@@ -17,6 +18,7 @@ class StartupReceiver : BroadcastReceiver() {
         CpuTuner.restore(context)
         Haptics.restore(context)
         MiSound.restore(context)
+        TouchWakeup.restore(context)
 
         ThermalProfiles.startWatcher(context)
     }

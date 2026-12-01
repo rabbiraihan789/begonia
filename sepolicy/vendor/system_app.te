@@ -8,3 +8,11 @@ allow system_app sysfs_therm:lnk_file rw_file_perms;
 # FM Radio
 get_prop(system_app, vendor_mtk_wmt_prop)
 get_prop(system_app, vendor_mtk_default_prop)
+
+# XiaomiParts (MiSound, CpuTuner, DT2W)
+set_prop(system_app, vendor_mtk_audio_prop)
+allow system_app proc_ppm:dir r_dir_perms;
+allow system_app proc_ppm:file rw_file_perms;
+allow system_app input_device:dir r_dir_perms;
+allow system_app input_device:chr_file rw_file_perms;
+
