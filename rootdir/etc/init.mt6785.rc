@@ -688,14 +688,18 @@ on boot
     chmod 0660 /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq
     chown system system /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed
     chmod 0660 /sys/devices/system/cpu/cpufreq/policy6/scaling_setspeed
-    chown system system /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us
-    chmod 0660 /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us
-    chown system system /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us
-    chmod 0660 /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us
-    chown system system /sys/devices/system/cpu/cpufreq/policy6/schedutil/up_rate_limit_us
-    chmod 0660 /sys/devices/system/cpu/cpufreq/policy6/schedutil/up_rate_limit_us
-    chown system system /sys/devices/system/cpu/cpufreq/policy6/schedutil/down_rate_limit_us
-    chmod 0660 /sys/devices/system/cpu/cpufreq/policy6/schedutil/down_rate_limit_us
+    chown system system /sys/devices/system/cpu/cpufreq/schedutil/up_rate_limit_us
+    chmod 0660 /sys/devices/system/cpu/cpufreq/schedutil/up_rate_limit_us
+    chown system system /sys/devices/system/cpu/cpufreq/schedutil/down_rate_limit_us
+    chmod 0660 /sys/devices/system/cpu/cpufreq/schedutil/down_rate_limit_us
+    chown system system /sys/devices/system/cpu/cpufreq/mtk/lcluster_min_freq
+    chmod 0660 /sys/devices/system/cpu/cpufreq/mtk/lcluster_min_freq
+    chown system system /sys/devices/system/cpu/cpufreq/mtk/lcluster_max_freq
+    chmod 0660 /sys/devices/system/cpu/cpufreq/mtk/lcluster_max_freq
+    chown system system /sys/devices/system/cpu/cpufreq/mtk/bcluster_min_freq
+    chmod 0660 /sys/devices/system/cpu/cpufreq/mtk/bcluster_min_freq
+    chown system system /sys/devices/system/cpu/cpufreq/mtk/bcluster_max_freq
+    chmod 0660 /sys/devices/system/cpu/cpufreq/mtk/bcluster_max_freq
 
     chown system system /sys/class/leds/vibrator/vmax
     chmod 0660 /sys/class/leds/vibrator/vmax
@@ -818,11 +822,21 @@ on property:sys.boot_completed=1
     chown system system /dev/stune/foreground/schedtune.prefer_idle
     chown system system /dev/stune/top-app/schedtune.prefer_idle
     chown system system /dev/stune/rt/schedtune.prefer_idle
-    write /dev/stune/foreground/schedtune.prefer_idle 0
-    write /dev/stune/top-app/schedtune.prefer_idle 0
+    write /dev/stune/foreground/schedtune.prefer_idle 1
+    write /dev/stune/top-app/schedtune.prefer_idle 1
     write /dev/stune/rt/schedtune.prefer_idle 0
-    write /dev/stune/top-app/schedtune.boost 0
+    write /dev/stune/top-app/schedtune.boost 5
+    write /dev/cpuset/surfaceflinger/cpus 0-7
     write /proc/sys/kernel/sched_migration_cost_ns 200000
+
+    # Initialize zswap + vbswap0 when CONFIG_VBSWAP is active
+    write /sys/module/zswap/parameters/zpool zsmalloc
+    write /sys/module/zswap/parameters/compressor lz4
+    write /sys/module/zswap/parameters/max_pool_percent 45
+    write /sys/module/zswap/parameters/enabled Y
+    write /proc/sys/vm/swappiness 100
+    write /proc/sys/vm/direct_swappiness 60
+    write /proc/sys/vm/watermark_scale_factor 30
 
     # restore perf. parameters
     write /proc/perfmgr/boost_ctrl/eas_ctrl/boot_boost "0 0"
