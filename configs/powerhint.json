@@ -406,13 +406,13 @@
       "PowerHint": "INTERACTION",
       "Node": "CPULittleClusterMinFreq",
       "Duration": 48,
-      "Value": "1075000"
+      "Value": "875000"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 48,
-      "Value": "919000"
+      "Value": "774000"
     },
     {
       "PowerHint": "INTERACTION",
@@ -435,37 +435,37 @@
     {
       "PowerHint": "LAUNCH",
       "Node": "FBTBoostTA",
-      "Duration": 1500,
+      "Duration": 600,
       "Value": "1"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMaxFreq",
-      "Duration": 1500,
+      "Duration": 600,
       "Value": "2050000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMinFreq",
-      "Duration": 1500,
-      "Value": "1733000"
+      "Duration": 600,
+      "Value": "1419000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 1500,
-      "Value": "1275000"
+      "Duration": 600,
+      "Value": "1075000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "TAUclampMin",
-      "Duration": 1500,
-      "Value": "100"
+      "Duration": 600,
+      "Value": "50"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "DRAMOppMin",
-      "Duration": 1500,
+      "Duration": 600,
       "Value": "0"
     },
     {
